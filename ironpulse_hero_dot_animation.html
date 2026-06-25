@@ -1,0 +1,315 @@
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0a; }
+  #hero {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    background: #0a0a0a;
+    overflow: hidden;
+    font-family: 'Bebas Neue', sans-serif;
+    display: flex;
+    align-items: center;
+    padding: 40px 48px;
+  }
+  canvas#dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.7);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-size: 72px;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .hero-title span { color: #e8384f; }
+  .hero-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 380px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #e8384f;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #c82e42; }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    padding: 14px 30px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; }
+  .pose-hint {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    z-index: 2;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<div id="hero">
+  <canvas id="dots"></canvas>
+  <div class="hero-content">
+    <div class="badge">No. 1 Gym in Bangalore</div>
+    <h1 class="hero-title">BUILD YOUR<br><span>STRONGEST</span><br>VERSION</h1>
+    <p class="hero-sub">Train hard. Live stronger. Expert coaches, modern equipment, and a community that never lets you quit.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">BOOK FREE TRIAL</button>
+      <button class="btn-outline">VIEW PLANS</button>
+    </div>
+  </div>
+  <div class="pose-hint">CLICK / HOVER TO INTERACT</div>
+</div>
+
+<script>
+const canvas = document.getElementById('dots');
+const ctx = canvas.getContext('2d');
+const hero = document.getElementById('hero');
+
+const COLS = 52;
+const ROWS = 28;
+const BASE_R = 2.2;
+const GAP_X = () => canvas.width / COLS;
+const GAP_Y = () => canvas.height / ROWS;
+
+let mouse = { x: -999, y: -999, down: false };
+let poseActive = false;
+let poseProgress = 0;
+let currentPose = 0;
+let animFrame;
+
+// Pose shapes: each is a set of [col, row] offsets that light up
+const poses = [
+  // Standing tall - centered right area
+  { name: 'standing', points: generateHuman(36, 14, 'stand') },
+  { name: 'overhead press', points: generateHuman(36, 14, 'press') },
+  { name: 'squat', points: generateHuman(36, 14, 'squat') },
+  { name: 'plank', points: generateHuman(36, 14, 'plank') },
+];
+
+function generateHuman(cx, cy, pose) {
+  const pts = [];
+  if (pose === 'stand') {
+    // Head
+    for (let a = 0; a < Math.PI*2; a += 0.4) pts.push([cx + Math.round(1.5*Math.cos(a)), cy-7 + Math.round(1.2*Math.sin(a))]);
+    // Body
+    for (let i = 0; i < 5; i++) pts.push([cx, cy-5+i]);
+    // Arms down
+    for (let i = 0; i < 3; i++) { pts.push([cx-1-i, cy-4+i]); pts.push([cx+1+i, cy-4+i]); }
+    // Legs
+    for (let i = 0; i < 4; i++) { pts.push([cx-1, cy+i]); pts.push([cx+1, cy+i]); }
+    pts.push([cx-2, cy+4]); pts.push([cx+2, cy+4]);
+  } else if (pose === 'press') {
+    // Head
+    for (let a = 0; a < Math.PI*2; a += 0.4) pts.push([cx + Math.round(1.5*Math.cos(a)), cy-7 + Math.round(1.2*Math.sin(a))]);
+    // Body
+    for (let i = 0; i < 5; i++) pts.push([cx, cy-5+i]);
+    // Arms up
+    for (let i = 0; i < 3; i++) { pts.push([cx-1-i, cy-5-i]); pts.push([cx+1+i, cy-5-i]); }
+    // Bar
+    for (let i = -4; i <= 4; i++) pts.push([cx+i, cy-8]);
+    // Legs
+    for (let i = 0; i < 4; i++) { pts.push([cx-1, cy+i]); pts.push([cx+1, cy+i]); }
+    pts.push([cx-2, cy+4]); pts.push([cx+2, cy+4]);
+  } else if (pose === 'squat') {
+    // Head
+    for (let a = 0; a < Math.PI*2; a += 0.4) pts.push([cx + Math.round(1.5*Math.cos(a)), cy-5 + Math.round(1.2*Math.sin(a))]);
+    // Body (shorter, squatted)
+    for (let i = 0; i < 3; i++) pts.push([cx, cy-3+i]);
+    // Arms out
+    for (let i = 0; i < 3; i++) { pts.push([cx-1-i, cy-2]); pts.push([cx+1+i, cy-2]); }
+    // Legs bent
+    pts.push([cx-1, cy]); pts.push([cx+1, cy]);
+    pts.push([cx-2, cy+1]); pts.push([cx+2, cy+1]);
+    pts.push([cx-3, cy+2]); pts.push([cx+3, cy+2]);
+    pts.push([cx-4, cy+3]); pts.push([cx+4, cy+3]);
+  } else if (pose === 'plank') {
+    // Head
+    for (let a = 0; a < Math.PI*2; a += 0.5) pts.push([cx-5 + Math.round(1.5*Math.cos(a)), cy-1 + Math.round(Math.sin(a))]);
+    // Body horizontal
+    for (let i = 0; i < 8; i++) pts.push([cx-4+i, cy]);
+    // Arms
+    pts.push([cx-4, cy+1]); pts.push([cx-4, cy+2]);
+    pts.push([cx-3, cy+2]);
+    // Legs
+    pts.push([cx+3, cy+1]); pts.push([cx+4, cy+1]);
+  }
+  return [...new Set(pts.map(p => p.join(',')))].map(s => s.split(',').map(Number));
+}
+
+let dots = [];
+
+function resize() {
+  canvas.width = hero.offsetWidth;
+  canvas.height = hero.offsetHeight;
+  buildDots();
+}
+
+function buildDots() {
+  dots = [];
+  const gx = GAP_X(), gy = GAP_Y();
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      dots.push({
+        col: c, row: r,
+        x: gx * (c + 0.5),
+        y: gy * (r + 0.5),
+        alpha: 0.12 + Math.random() * 0.08,
+        targetAlpha: 0.12,
+        r: BASE_R,
+        targetR: BASE_R,
+        poseAlpha: 0,
+        ripple: 0,
+      });
+    }
+  }
+}
+
+function isPosePoint(col, row) {
+  const pose = poses[currentPose];
+  return pose.points.some(([c, r]) => c === col && r === row);
+}
+
+let lastTime = 0;
+function animate(ts) {
+  const dt = Math.min((ts - lastTime) / 1000, 0.05);
+  lastTime = ts;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (poseActive) poseProgress = Math.min(1, poseProgress + dt * 1.8);
+  else poseProgress = Math.max(0, poseProgress - dt * 2);
+
+  const mx = mouse.x, my = mouse.y;
+
+  dots.forEach(d => {
+    const dx = d.x - mx, dy = d.y - my;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const rippleR = 80;
+    const inPose = isPosePoint(d.col, d.row);
+
+    // Mouse ripple
+    let boost = 0;
+    if (dist < rippleR) {
+      boost = (1 - dist/rippleR) * (mouse.down ? 1 : 0.5);
+    }
+
+    // Pose fade
+    const poseTarget = inPose ? poseProgress : 0;
+    d.poseAlpha += (poseTarget - d.poseAlpha) * 0.1;
+
+    const finalAlpha = Math.min(1, d.alpha + boost * 0.7 + d.poseAlpha * 0.85);
+    const finalR = BASE_R + boost * 1.5 + d.poseAlpha * 1.8;
+
+    // Color: pose dots get red tint
+    if (d.poseAlpha > 0.05) {
+      const redness = d.poseAlpha;
+      const r = Math.round(232 * redness + 255 * (1-redness));
+      const g = Math.round(56 * redness + 255 * (1-redness));
+      const b = Math.round(79 * redness + 255 * (1-redness));
+      ctx.fillStyle = `rgba(${r},${g},${b},${finalAlpha})`;
+    } else {
+      ctx.fillStyle = `rgba(255,255,255,${finalAlpha})`;
+    }
+
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, finalR, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  animFrame = requestAnimationFrame(animate);
+}
+
+hero.addEventListener('mousemove', e => {
+  const rect = hero.getBoundingClientRect();
+  mouse.x = e.clientX - rect.left;
+  mouse.y = e.clientY - rect.top;
+});
+hero.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+hero.addEventListener('mousedown', () => {
+  mouse.down = true;
+  poseActive = true;
+  currentPose = (currentPose + 1) % poses.length;
+  poseProgress = 0;
+});
+hero.addEventListener('mouseup', () => { mouse.down = false; });
+hero.addEventListener('click', () => { poseActive = true; });
+
+// Touch support
+hero.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  const rect = hero.getBoundingClientRect();
+  mouse.x = t.clientX - rect.left;
+  mouse.y = t.clientY - rect.top;
+  mouse.down = true;
+  poseActive = true;
+  currentPose = (currentPose + 1) % poses.length;
+  poseProgress = 0;
+}, { passive: true });
+hero.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  const rect = hero.getBoundingClientRect();
+  mouse.x = t.clientX - rect.left;
+  mouse.y = t.clientY - rect.top;
+}, { passive: true });
+hero.addEventListener('touchend', () => { mouse.down = false; });
+
+// Auto-cycle pose every 3s for demo
+let autoCycle = setInterval(() => {
+  if (!mouse.down) {
+    poseActive = !poseActive || true;
+    currentPose = (currentPose + 1) % poses.length;
+    poseProgress = 0;
+  }
+}, 3000);
+
+resize();
+window.addEventListener('resize', resize);
+requestAnimationFrame(animate);
+</script>

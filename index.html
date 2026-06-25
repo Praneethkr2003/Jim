@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Pulse Gym | Bangalore</title>
+<meta name="description" content="Iron Pulse Gym – Premium fitness in Bangalore. Weight training, cardio, yoga and personal coaching.">
+<meta name="keywords" content="gym in bangalore, fitness center bangalore, weight training, iron pulse gym">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ironpulsegym.com">
+<meta property="og:title" content="Iron Pulse Gym | Bangalore">
+<meta property="og:description" content="Premium fitness. Expert trainers. 10,000 sq ft facility in Indiranagar.">
+<meta property="og:image" content="https://ironpulsegym.com/og-image.jpg">
+<meta property="og:url" content="https://ironpulsegym.com">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
+  <div class="loader-grid" aria-hidden="true"></div>
+  <div class="loader-inner">
+    <p class="loader-logo">Iron Pulse</p>
+    <p class="loader-tag">Indiranagar, Bangalore</p>
+    <div class="loader-bar" aria-hidden="true">
+      <div class="loader-bar-fill" id="loaderBarFill"></div>
+    </div>
+    <p class="loader-percent" id="loaderPercent">0%</p>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-ring"></div>
+  <div class="cursor-dot"></div>
+</div>
+
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">Iron Pulse</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#plans">Membership</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="https://wa.me/917892653131" class="nav-cta" target="_blank" rel="noopener">Join</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#programs" class="mobile-link">Programs</a>
+  <a href="#plans" class="mobile-link">Membership</a>
+  <a href="#trainers" class="mobile-link">Trainers</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="https://wa.me/917892653131" class="btn btn-primary" target="_blank" rel="noopener">Join</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="images/hero.png" alt="" aria-hidden="true">
+  </div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-content container">
+    <p class="hero-eyebrow">Indiranagar, Bangalore</p>
+    <h1>Train with<br><em>purpose.</em></h1>
+    <p class="hero-lead">A 10,000 sq ft facility built for serious training — certified coaches, imported equipment, and an environment that respects your time.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/917892653131" class="btn btn-primary" target="_blank" rel="noopener">Book a visit</a>
+      <a href="#plans" class="btn btn-ghost">Membership</a>
+    </div>
+  </div>
+  <p class="hero-pose-label" id="poseLabel"></p>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-layout">
+    <div class="about-copy">
+      <span class="label">About</span>
+      <h2>Built for people who show up.</h2>
+      <p>Since 2018, Iron Pulse has been Bangalore's training ground for athletes, professionals, and anyone committed to measurable progress. No gimmicks — just disciplined coaching and space to work.</p>
+      <p>Our trainers hold national certifications. Our floor is stocked with Hammer Strength, Life Fitness, and Technogym. The facility is air-conditioned, open 5 AM to 11 PM, seven days a week.</p>
+    </div>
+    <div class="about-image">
+      <img src="images/gallery-2.png" alt="Iron Pulse free weights area" loading="lazy">
+    </div>
+  </div>
+  <div class="container stats">
+    <div class="stat"><span class="stat-num" data-target="2500">0</span><span class="stat-label">Members</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num" data-target="7">0</span><span class="stat-label">Years</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num" data-target="15">0</span><span class="stat-label">Trainers</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num" data-target="10000">0</span><span class="stat-label">Sq ft</span></div>
+  </div>
+</section>
+
+<section class="section section-dark" id="programs">
+  <div class="container">
+    <span class="label">Programs</span>
+    <h2 class="section-heading">What we offer</h2>
+    <ul class="program-list">
+      <li>
+        <span class="program-index">01</span>
+        <div class="program-body">
+          <h3>Weight Training</h3>
+          <p>Free weights, machines, and dedicated squat racks for strength development.</p>
+        </div>
+      </li>
+      <li>
+        <span class="program-index">02</span>
+        <div class="program-body">
+          <h3>Cardio</h3>
+          <p>Treadmills, rowers, ellipticals, and stair climbers in a dedicated zone.</p>
+        </div>
+      </li>
+      <li>
+        <span class="program-index">03</span>
+        <div class="program-body">
+          <h3>Yoga</h3>
+          <p>Guided sessions focused on mobility, recovery, and mental clarity.</p>
+        </div>
+      </li>
+      <li>
+        <span class="program-index">04</span>
+        <div class="program-body">
+          <h3>Group Classes</h3>
+          <p>Zumba, CrossFit, and structured group training throughout the week.</p>
+        </div>
+      </li>
+      <li>
+        <span class="program-index">05</span>
+        <div class="program-body">
+          <h3>Personal Training</h3>
+          <p>One-on-one coaching tailored to your goals, schedule, and experience level.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="container">
+    <span class="label">Membership</span>
+    <h2 class="section-heading">Plans</h2>
+    <p class="section-note">Transparent pricing. No contracts. Cancel anytime.</p>
+    <div class="plans">
+      <article class="plan">
+        <header>
+          <h3>Basic</h3>
+          <p class="plan-price">₹999<span>/mo</span></p>
+          <p class="plan-alt">₹2,499 quarterly · ₹7,999 annual</p>
+        </header>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Cardio zone</li>
+          <li>Locker rooms</li>
+          <li>All operating hours</li>
+          <li>Fitness assessment</li>
+        </ul>
+        <a href="https://wa.me/917892653131?text=Hi!%20I'm%20interested%20in%20the%20Basic%20plan" class="btn btn-ghost" target="_blank" rel="noopener">Enquire</a>
+      </article>
+      <article class="plan plan-featured">
+        <header>
+          <h3>Pro</h3>
+          <p class="plan-price">₹1,499<span>/mo</span></p>
+          <p class="plan-alt">₹3,999 quarterly · ₹12,999 annual</p>
+        </header>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>All group classes</li>
+          <li>Body composition tracking</li>
+          <li>2 guest passes monthly</li>
+          <li>Priority class booking</li>
+        </ul>
+        <a href="https://wa.me/917892653131?text=Hi!%20I'm%20interested%20in%20the%20Pro%20plan" class="btn btn-primary" target="_blank" rel="noopener">Enquire</a>
+      </article>
+      <article class="plan">
+        <header>
+          <h3>Elite</h3>
+          <p class="plan-price">₹2,499<span>/mo</span></p>
+          <p class="plan-alt">₹6,499 quarterly · ₹19,999 annual</p>
+        </header>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Personal training 3× weekly</li>
+          <li>Custom nutrition plan</li>
+          <li>Monthly body analysis</li>
+          <li>Member lounge access</li>
+        </ul>
+        <a href="https://wa.me/917892653131?text=Hi!%20I'm%20interested%20in%20the%20Elite%20plan" class="btn btn-ghost" target="_blank" rel="noopener">Enquire</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="trainers">
+  <div class="container">
+    <span class="label">Team</span>
+    <h2 class="section-heading">Trainers</h2>
+    <div class="trainer-grid">
+      <figure class="trainer">
+        <img src="images/trainer-1.png" alt="Arjun Mehta" loading="lazy">
+        <figcaption>
+          <h3>Arjun Mehta</h3>
+          <p>Strength & Conditioning · NSCA · 8 years</p>
+        </figcaption>
+      </figure>
+      <figure class="trainer">
+        <img src="images/trainer-2.png" alt="Priya Sharma" loading="lazy">
+        <figcaption>
+          <h3>Priya Sharma</h3>
+          <p>Functional Training & HIIT · ACE · 6 years</p>
+        </figcaption>
+      </figure>
+      <figure class="trainer">
+        <img src="images/trainer-3.png" alt="Vikram Reddy" loading="lazy">
+        <figcaption>
+          <h3>Vikram Reddy</h3>
+          <p>Bodybuilding & Nutrition · ISSA · 12 years</p>
+        </figcaption>
+      </figure>
+      <figure class="trainer">
+        <img src="images/trainer-4.png" alt="Ananya Iyer" loading="lazy">
+        <figcaption>
+          <h3>Ananya Iyer</h3>
+          <p>Yoga & Mindfulness · RYT 500 · 5 years</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section quote-section" id="testimonials">
+  <div class="container">
+    <blockquote class="quote">
+      <p>I've trained at five gyms in Bangalore. Iron Pulse has the best equipment, the cleanest facility, and trainers who actually know what they're doing.</p>
+      <footer>Aditya Joshi · Member since 2021</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <span class="label">Facility</span>
+    <h2 class="section-heading">The space</h2>
+    <div class="gallery">
+      <figure><img src="images/hero.png" alt="Main gym floor" loading="lazy"><figcaption>Main floor</figcaption></figure>
+      <figure><img src="images/gallery-1.png" alt="Cardio section" loading="lazy"><figcaption>Cardio</figcaption></figure>
+      <figure><img src="images/gallery-2.png" alt="Free weights" loading="lazy"><figcaption>Free weights</figcaption></figure>
+      <figure><img src="images/gallery-3.png" alt="Yoga studio" loading="lazy"><figcaption>Yoga studio</figcaption></figure>
+      <figure><img src="images/gallery-4.png" alt="CrossFit area" loading="lazy"><figcaption>CrossFit</figcaption></figure>
+      <figure><img src="images/gallery-5.png" alt="Group classes" loading="lazy"><figcaption>Group classes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="faq">
+  <div class="container faq-wrap">
+    <span class="label">FAQ</span>
+    <h2 class="section-heading">Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">What are your hours?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>5:00 AM to 11:00 PM, Monday through Sunday, including public holidays.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Can I try before joining?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Yes. We offer a complimentary one-day trial. Message us on WhatsApp or walk in.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Can I freeze my membership?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Pro and Elite members can freeze for up to 15 days per quarter with 48 hours notice.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Do you provide diet plans?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Elite members receive a customized plan from our nutritionist. Pro members get general guidance during sessions.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Is parking available?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Free two-wheeler parking and paid four-wheeler parking on-site.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-layout">
+    <div class="contact-copy">
+      <span class="label">Contact</span>
+      <h2 class="section-heading">Visit us</h2>
+      <address>
+        <p>123, 4th Cross, Indiranagar<br>Bangalore, Karnataka 560038</p>
+      </address>
+      <ul class="contact-details">
+        <li><a href="tel:+917892653121">+91 78926 53121</a></li>
+        <li><a href="mailto:yuvarajdhongadi@gmail.com">yuvarajdhongadi@gmail.com</a></li>
+        <li><a href="https://wa.me/917892653131" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0!2d77.64!3d12.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sIndiranagar%2C+Bangalore!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" title="Iron Pulse location"></iframe>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <label for="cf-name">Name</label>
+        <input type="text" id="cf-name" name="name" required autocomplete="name">
+      </div>
+      <div class="form-row">
+        <label for="cf-phone">Phone</label>
+        <input type="tel" id="cf-phone" name="phone" required autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <label for="cf-email">Email</label>
+        <input type="email" id="cf-email" name="email" autocomplete="email">
+      </div>
+      <div class="form-row">
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send</button>
+      <p class="form-success" id="formSuccess">Thank you. We'll respond within 24 hours.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Iron Pulse</a>
+      <p>Premium fitness in Indiranagar since 2018.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#plans">Membership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2025 Iron Pulse Gym</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/917892653131" class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.01 2.64C8.63 2.64 2.65 8.6 2.65 15.97c0 2.35.62 4.65 1.8 6.68L2.5 29.36l6.89-1.81a13.3 13.3 0 006.62 1.77c7.37 0 13.35-5.97 13.35-13.35S23.38 2.64 16.01 2.64zm0 24.43c-2.05 0-4.05-.55-5.8-1.59l-.42-.25-4.29 1.13 1.15-4.2-.27-.43a11.07 11.07 0 01-1.7-5.9c0-6.12 4.98-11.1 11.1-11.1 6.13 0 11.11 4.98 11.11 11.1 0 6.13-4.98 11.11-11.11 11.11l.23.13zm6.09-8.31c-.33-.17-1.97-.97-2.28-1.08-.3-.11-.52-.17-.74.17s-.85 1.08-1.04 1.3c-.19.22-.39.25-.72.08-.33-.17-1.4-.52-2.67-1.64-.99-.88-1.65-1.96-1.85-2.29-.19-.33-.02-.51.15-.68.15-.15.33-.39.5-.59.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.59-.08-.17-.74-1.78-1.01-2.43-.27-.64-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.42-.3.33-1.14 1.11-1.14 2.72 0 1.6 1.17 3.15 1.33 3.37.17.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.97-.8 2.25-1.58.28-.78.28-1.44.19-1.58-.08-.14-.3-.22-.63-.39z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Iron Pulse Gym","description":"Premium gym in Bangalore offering weight training, cardio, yoga and personal training.","url":"https://ironpulsegym.com","telephone":"+917892653131","email":"yuvarajdhongadi@gmail.com","address":{"@type":"PostalAddress","streetAddress":"123, 4th Cross, Indiranagar","addressLocality":"Bangalore","addressRegion":"Karnataka","postalCode":"560038","addressCountry":"IN"},"openingHours":"Mo-Su 05:00-23:00","priceRange":"₹₹"}
+</script>
+
+<script src="loader-cursor.js?v=1" defer></script>
+<script src="script.js" defer></script>
+<script src="hero-particles.js?v=3" defer></script>
+</body>
+</html>
